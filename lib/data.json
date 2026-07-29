@@ -8,38 +8,75 @@
     "email": "hello@influcard.pk",
     "supportEmail": "support@influcard.pk"
   },
-
   "nav": {
     "links": [
-      { "label": "HOME", "href": "/" },
-      { "label": "BLOGS", "href": "/blogs" },
-      { "label": "BRANDS", "href": "/brands" },
-      { "label": "FAQS", "href": "/faqs" }
+      {
+        "label": "HOME",
+        "href": "/"
+      },
+      {
+        "label": "BLOGS",
+        "href": "/blogs"
+      },
+      {
+        "label": "BRANDS",
+        "href": "/brands"
+      },
+      {
+        "label": "FAQS",
+        "href": "/faqs"
+      }
     ]
   },
-
   "footer": {
-    "blurb": "The card that pays creators for the influence they already have. Built in Lahore, for creators everywhere.",
+    "blurb": "The card that pays creators for the influence they already have. Built in Lahore, for creators everywhere.Note that Its just a sample site not an actual product.",
     "columns": [
       {
         "title": "Company",
         "links": [
-          { "label": "Home", "href": "/" },
-          { "label": "Brands", "href": "/brands" },
-          { "label": "Blogs", "href": "/blogs" },
-          { "label": "FAQs", "href": "/faqs" }
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "Brands",
+            "href": "/brands"
+          },
+          {
+            "label": "Blogs",
+            "href": "/blogs"
+          },
+          {
+            "label": "FAQs",
+            "href": "/faqs"
+          }
         ]
       }
     ],
     "socials": [
-      { "label": "Instagram", "href": "https://instagram.com", "icon": "instagram" },
-      { "label": "X", "href": "https://x.com", "icon": "twitter" },
-      { "label": "LinkedIn", "href": "https://linkedin.com", "icon": "linkedin" },
-      { "label": "YouTube", "href": "https://youtube.com", "icon": "youtube" }
+      {
+        "label": "Instagram",
+        "href": "https://instagram.com",
+        "icon": "instagram"
+      },
+      {
+        "label": "X",
+        "href": "https://x.com",
+        "icon": "twitter"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "https://linkedin.com",
+        "icon": "linkedin"
+      },
+      {
+        "label": "YouTube",
+        "href": "https://youtube.com",
+        "icon": "youtube"
+      }
     ],
     "legal": "© {year} InFluCard. All rights reserved."
   },
-
   "home": {
     "hero": {
       "chip": "🔥 not your average side hustle",
@@ -47,7 +84,6 @@
       "titleAccent": "Now let them move money too.",
       "body": "Influcard hooks you up with brands that fit your vibe. You post, people buy, you get 5–100% cash back straight to your card. No spreadsheets, no waiting around."
     },
-
     "story": [
       {
         "side": "right",
@@ -80,7 +116,6 @@
         "body": "Every dollar on your Influcard is money you earned by putting people onto stuff you actually like."
       }
     ],
-
     "cta": {
       "chip": "🚀 early access is open",
       "title": "Your next post could literally pay you back.",
@@ -90,31 +125,79 @@
       "footnote": "cash back % depends on followers + how your campaigns perform"
     }
   },
-
   "brands": {
     "hero": {
       "badge": "Trusted by Growing Brands",
-      "titleLines": ["THE BRANDS", "WE'VE WORKED WITH"],
+      "titleLines": [
+        "THE BRANDS",
+        "WE'VE WORKED WITH"
+      ],
       "videoSrc": "/media/sparks.mp4",
       "poster": "/media/hero-poster.jpg",
       "description": "We partner with creators, startups, and established businesses to deliver impactful influencer marketing campaigns that drive real results."
     },
-
     "logos": [
-      { "name": "Noor Botanics", "category": "Beauty", "src": "/brands/noor-botanics.svg" },
-      { "name": "Karghah", "category": "Fashion", "src": "/brands/karghah.svg" },
-      { "name": "Angan Living", "category": "Home", "src": "/brands/angan-living.svg" },
-      { "name": "Sukoon", "category": "Wellness", "src": "/brands/sukoon.svg" },
-      { "name": "Chai Khana", "category": "F&B", "src": "/brands/chai-khana.svg" },
-      { "name": "Awaaz Audio", "category": "Tech", "src": "/brands/awaaz-audio.svg" },
-      { "name": "Zeenat Jewels", "category": "Jewellery", "src": "/brands/zeenat-jewels.svg" },
-      { "name": "Karakoram", "category": "Outdoor", "src": "/brands/karakoram.svg" },
-      { "name": "Pixelforge", "category": "Gaming", "src": "/brands/pixelforge.svg" },
-      { "name": "Roshni Home", "category": "Home", "src": "/brands/roshni-home.svg" },
-      { "name": "Zor Athletics", "category": "Fitness", "src": "/brands/zor-athletics.svg" },
-      { "name": "Itr & Oud", "category": "Fragrance", "src": "/brands/itr-and-oud.svg" }
+      {
+        "name": "Noor Botanics",
+        "category": "Beauty",
+        "src": "/brands/noor-botanics.svg"
+      },
+      {
+        "name": "Karghah",
+        "category": "Fashion",
+        "src": "/brands/karghah.svg"
+      },
+      {
+        "name": "Angan Living",
+        "category": "Home",
+        "src": "/brands/angan-living.svg"
+      },
+      {
+        "name": "Sukoon",
+        "category": "Wellness",
+        "src": "/brands/sukoon.svg"
+      },
+      {
+        "name": "Chai Khana",
+        "category": "F&B",
+        "src": "/brands/chai-khana.svg"
+      },
+      {
+        "name": "Awaaz Audio",
+        "category": "Tech",
+        "src": "/brands/awaaz-audio.svg"
+      },
+      {
+        "name": "Zeenat Jewels",
+        "category": "Jewellery",
+        "src": "/brands/zeenat-jewels.svg"
+      },
+      {
+        "name": "Karakoram",
+        "category": "Outdoor",
+        "src": "/brands/karakoram.svg"
+      },
+      {
+        "name": "Pixelforge",
+        "category": "Gaming",
+        "src": "/brands/pixelforge.svg"
+      },
+      {
+        "name": "Roshni Home",
+        "category": "Home",
+        "src": "/brands/roshni-home.svg"
+      },
+      {
+        "name": "Zor Athletics",
+        "category": "Fitness",
+        "src": "/brands/zor-athletics.svg"
+      },
+      {
+        "name": "Itr & Oud",
+        "category": "Fragrance",
+        "src": "/brands/itr-and-oud.svg"
+      }
     ],
-
     "process": {
       "eyebrow": "How we work",
       "title": "Four weeks from brief to first payout",
@@ -141,12 +224,10 @@
         }
       ]
     },
-
     "portfolioSection": {
       "title": "Our Portfolio",
       "body": "A selection of campaigns we designed, ran and measured end to end."
     },
-
     "portfolio": [
       {
         "id": 1,
@@ -204,7 +285,6 @@
       }
     ]
   },
-
   "blogs": {
     "hero": {
       "eyebrow": "The InFluCard journal",
@@ -229,7 +309,6 @@
       "tocLabel": "On this page"
     }
   },
-
   "faqs": {
     "hero": {
       "title": "FAQs",
