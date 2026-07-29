@@ -1,0 +1,313 @@
+{
+  "site": {
+    "name": "InFluCard",
+    "tagline": "Turn your influence into income.",
+    "description": "InFluCard hooks creators up with brands that fit their vibe. You post, people buy, and 5–100% cash back lands straight on your card.",
+    "locale": "en_PK",
+    "url": "https://influcard.pk",
+    "email": "hello@influcard.pk",
+    "supportEmail": "support@influcard.pk"
+  },
+
+  "nav": {
+    "links": [
+      { "label": "HOME", "href": "/" },
+      { "label": "BLOGS", "href": "/blogs" },
+      { "label": "BRANDS", "href": "/brands" },
+      { "label": "FAQS", "href": "/faqs" }
+    ]
+  },
+
+  "footer": {
+    "blurb": "The card that pays creators for the influence they already have. Built in Lahore, for creators everywhere.",
+    "columns": [
+      {
+        "title": "Company",
+        "links": [
+          { "label": "Home", "href": "/" },
+          { "label": "Brands", "href": "/brands" },
+          { "label": "Blogs", "href": "/blogs" },
+          { "label": "FAQs", "href": "/faqs" }
+        ]
+      }
+    ],
+    "socials": [
+      { "label": "Instagram", "href": "https://instagram.com", "icon": "instagram" },
+      { "label": "X", "href": "https://x.com", "icon": "twitter" },
+      { "label": "LinkedIn", "href": "https://linkedin.com", "icon": "linkedin" },
+      { "label": "YouTube", "href": "https://youtube.com", "icon": "youtube" }
+    ],
+    "legal": "© {year} InFluCard. All rights reserved."
+  },
+
+  "home": {
+    "hero": {
+      "chip": "🔥 not your average side hustle",
+      "title": "Your posts already move people.",
+      "titleAccent": "Now let them move money too.",
+      "body": "Influcard hooks you up with brands that fit your vibe. You post, people buy, you get 5–100% cash back straight to your card. No spreadsheets, no waiting around."
+    },
+
+    "story": [
+      {
+        "side": "right",
+        "chip": "🤝 pick your brands",
+        "title": "Swipe through collabs that actually match your vibe",
+        "body": "No cold emailing, no waiting around for a yes. Browse live brand drops, tap the ones that fit your feed, grab your link. Takes like 10 seconds."
+      },
+      {
+        "side": "left",
+        "chip": "📱 post like you already do",
+        "title": "Drop it in your story, your reel, wherever's your thing",
+        "body": "You don't change how you post, you just slide your link in. We track every click behind the scenes, no extra effort from you."
+      },
+      {
+        "side": "right",
+        "chip": "💰 watch the % stack up",
+        "title": "5% to 100% cash back, depending on your reach",
+        "body": "Bigger following, bigger cut. The more your people trust you (and actually buy), the higher your rate climbs."
+      },
+      {
+        "side": "left",
+        "chip": "⚡ instant, not eventually",
+        "title": "No DMing brands asking 'when do I get paid'",
+        "body": "The second a sale's confirmed, cash lands on your Influcard. No invoices, no 30-day waits, no cap."
+      },
+      {
+        "side": "left",
+        "chip": "💳 one card, every brand",
+        "title": "Tap it, swipe it, spend it — it’s just your money now",
+        "body": "Every dollar on your Influcard is money you earned by putting people onto stuff you actually like."
+      }
+    ],
+
+    "cta": {
+      "chip": "🚀 early access is open",
+      "title": "Your next post could literally pay you back.",
+      "body": "We're letting creators and brands in in small batches rn. Get on the list and we'll hit you up the second your spot's ready.",
+      "placeholder": "you@example.com",
+      "button": "count me in",
+      "footnote": "cash back % depends on followers + how your campaigns perform"
+    }
+  },
+
+  "brands": {
+    "hero": {
+      "badge": "Trusted by Growing Brands",
+      "titleLines": ["THE BRANDS", "WE'VE WORKED WITH"],
+      "videoSrc": "/media/sparks.mp4",
+      "poster": "/media/hero-poster.jpg",
+      "description": "We partner with creators, startups, and established businesses to deliver impactful influencer marketing campaigns that drive real results."
+    },
+
+    "logos": [
+      { "name": "Noor Botanics", "category": "Beauty", "src": "/brands/noor-botanics.svg" },
+      { "name": "Karghah", "category": "Fashion", "src": "/brands/karghah.svg" },
+      { "name": "Angan Living", "category": "Home", "src": "/brands/angan-living.svg" },
+      { "name": "Sukoon", "category": "Wellness", "src": "/brands/sukoon.svg" },
+      { "name": "Chai Khana", "category": "F&B", "src": "/brands/chai-khana.svg" },
+      { "name": "Awaaz Audio", "category": "Tech", "src": "/brands/awaaz-audio.svg" },
+      { "name": "Zeenat Jewels", "category": "Jewellery", "src": "/brands/zeenat-jewels.svg" },
+      { "name": "Karakoram", "category": "Outdoor", "src": "/brands/karakoram.svg" },
+      { "name": "Pixelforge", "category": "Gaming", "src": "/brands/pixelforge.svg" },
+      { "name": "Roshni Home", "category": "Home", "src": "/brands/roshni-home.svg" },
+      { "name": "Zor Athletics", "category": "Fitness", "src": "/brands/zor-athletics.svg" },
+      { "name": "Itr & Oud", "category": "Fragrance", "src": "/brands/itr-and-oud.svg" }
+    ],
+
+    "process": {
+      "eyebrow": "How we work",
+      "title": "Four weeks from brief to first payout",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Brief & benchmark",
+          "body": "We pull your category benchmarks, model a realistic rate card, and agree what success looks like in units — not impressions."
+        },
+        {
+          "step": "02",
+          "title": "Match & brief creators",
+          "body": "We shortlist against audience data, run authenticity checks, and brief every creator individually so nothing reads like a template."
+        },
+        {
+          "step": "03",
+          "title": "Launch & watch",
+          "body": "Posts go live in waves so we can kill weak angles early. You watch the same dashboard we do, in real time."
+        },
+        {
+          "step": "04",
+          "title": "Scale what worked",
+          "body": "Winners get more budget and a higher rate. Losers get cut. Then we hand you the licensed creative for paid."
+        }
+      ]
+    },
+
+    "portfolioSection": {
+      "title": "Our Portfolio",
+      "body": "A selection of campaigns we designed, ran and measured end to end."
+    },
+
+    "portfolio": [
+      {
+        "id": 1,
+        "title": "Noor Botanics — Monsoon Drop",
+        "category": "Beauty",
+        "result": "4.8x ROAS",
+        "video": "/media/nature-loop.mp4",
+        "poster": "/portfolio/1.jpg",
+        "size": "large"
+      },
+      {
+        "id": 2,
+        "title": "Karghah Eid Edit",
+        "category": "Fashion",
+        "result": "12K units",
+        "video": "/media/nature-loop.mp4",
+        "poster": "/portfolio/2.jpg",
+        "size": "small"
+      },
+      {
+        "id": 3,
+        "title": "Awaaz Audio Launch",
+        "category": "Tech",
+        "result": "3.1x ROAS",
+        "video": "/media/nature-loop.mp4",
+        "poster": "/portfolio/3.jpg",
+        "size": "small"
+      },
+      {
+        "id": 4,
+        "title": "Sukoon Wellness Reset",
+        "category": "Wellness",
+        "result": "38% repeat rate",
+        "video": "/media/nature-loop.mp4",
+        "poster": "/portfolio/4.jpg",
+        "size": "wide"
+      },
+      {
+        "id": 5,
+        "title": "Chai Khana City Tour",
+        "category": "F&B",
+        "result": "62K samples",
+        "video": "/media/nature-loop.mp4",
+        "poster": "/portfolio/5.jpg",
+        "size": "small"
+      },
+      {
+        "id": 6,
+        "title": "Angan Living Studio",
+        "category": "Home",
+        "result": "5.4x ROAS",
+        "video": "/media/nature-loop.mp4",
+        "poster": "/portfolio/6.jpg",
+        "size": "small"
+      }
+    ]
+  },
+
+  "blogs": {
+    "hero": {
+      "eyebrow": "The InFluCard journal",
+      "title": "Notes on",
+      "titleAccent": "creator commerce",
+      "body": "How influencer marketing actually works in Pakistan — pricing, payouts, platform mechanics, and the mistakes we made building it.",
+      "searchPlaceholder": "Search articles…",
+      "allCategoriesLabel": "All"
+    },
+    "list": {
+      "readMore": "Read More",
+      "readingTimeSuffix": "min read",
+      "emptyTitle": "Nothing matches that",
+      "emptyBody": "Try a different search term or clear the category filter.",
+      "clearLabel": "Clear filters",
+      "countSuffix": "articles",
+      "countSuffixSingular": "article"
+    },
+    "article": {
+      "backLabel": "All articles",
+      "nextLabel": "Next article",
+      "tocLabel": "On this page"
+    }
+  },
+
+  "faqs": {
+    "hero": {
+      "title": "FAQs",
+      "body": "Everything about joining, earning and spending on InFluCard. If something isn't covered here, ask us directly."
+    },
+    "sections": [
+      {
+        "title": "GETTING STARTED",
+        "icon": "rocket",
+        "faqs": [
+          {
+            "question": "How does InFluCard work?",
+            "answer": "You join the creator network, browse live brand campaigns in the app, and pick the ones that suit your audience. Each campaign gives you a unique tracking link. You share that link the way you normally post — story, reel, bio, wherever. When someone buys through it, a percentage of that sale comes back to you as cash back, loaded directly onto your InFluCard. No invoices, no follow-ups."
+          },
+          {
+            "question": "How did you come up with the concept of InFluCard?",
+            "answer": "We spent a year running influencer campaigns manually and kept hitting the same two problems: brands couldn't prove what a campaign actually sold, and creators waited 30 to 90 days to get paid. InFluCard collapses both into one product — the tracking is native to the link, and the payout is the card itself. The money moves when the sale is confirmed, not when finance gets around to it."
+          },
+          {
+            "question": "Do I need a minimum follower count?",
+            "answer": "No. We look at how your audience behaves, not how big it is. Plenty of accounts under 10K convert better than accounts ten times their size, and they earn accordingly. What we do check is that your engagement is genuine — bought followers and pod activity will fail our authenticity screen."
+          }
+        ]
+      },
+      {
+        "title": "WHO CAN JOIN?",
+        "icon": "users",
+        "faqs": [
+          {
+            "question": "How do I get an invite code?",
+            "answer": "During early access, invites go out in weekly batches from the waitlist. Existing members also get three invites each once they've completed their first campaign. If you're already working with one of our partner brands, ask them — brands get a pool of codes for creators they want to bring in."
+          },
+          {
+            "question": "How can I get the InFluCard?",
+            "answer": "Your virtual card is issued the moment your account is approved, so you can start earning immediately. The physical card ships once you clear your first payout, and arrives in 7–10 working days anywhere in Pakistan. Top-tier members get the metal card at no extra cost."
+          },
+          {
+            "question": "Can brands join as well as creators?",
+            "answer": "Yes, and it's a separate track. Brands get campaign tooling, creator discovery and attribution rather than a card. Head to the Brands page and email the team with your category and target CAC to start."
+          }
+        ]
+      },
+      {
+        "title": "USING THE INFLUCARD",
+        "icon": "card",
+        "faqs": [
+          {
+            "question": "Where can I use the InFluCard?",
+            "answer": "Anywhere Visa is accepted — online, in store, contactless, or added to your phone's wallet. It behaves exactly like any other debit card. You can also move your balance to a linked bank account over Raast if you'd rather have it there."
+          },
+          {
+            "question": "Do I need to pay any fees?",
+            "answer": "There's no joining fee, no annual fee and no charge to receive payouts. The only costs are the ones any card carries: a foreign exchange markup on international spend, and ATM withdrawal charges beyond your free monthly limit. We take our margin from the brand side, never from your earnings."
+          },
+          {
+            "question": "How fast do payouts actually land?",
+            "answer": "Once a sale clears the brand's return window, the cash back is released to your card. For most partners that's 24 to 48 hours. A handful of categories with longer return policies — furniture and high-value electronics mainly — can take up to seven days, and those are flagged on the campaign before you accept it."
+          }
+        ]
+      },
+      {
+        "title": "INFLUCARD SCORE",
+        "icon": "trending",
+        "faqs": [
+          {
+            "question": "What is the InFluCard score?",
+            "answer": "It's a single number from 0 to 100 that decides your cash back tier. It blends four things: how much of your audience is real, how consistently you post, how well your links convert, and how happy the brands you've worked with were. It's deliberately weighted toward conversion so smaller accounts that actually sell aren't penalised for their size."
+          },
+          {
+            "question": "How often does my score update?",
+            "answer": "It recalculates on the first of every month using a rolling 90-day window. That means one weak campaign won't sink you, and one viral post won't permanently inflate your rate. You can see the current breakdown and what's dragging it down in your dashboard at any time."
+          },
+          {
+            "question": "Can my cash back rate go down?",
+            "answer": "Yes, if your score drops — but never mid-campaign. Any rate you accepted when you took a campaign is locked for that campaign. Changes only apply to campaigns you accept after the recalculation."
+          }
+        ]
+      }
+    ]
+  }
+}

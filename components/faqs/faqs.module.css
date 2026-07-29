@@ -1,0 +1,234 @@
+/* --------------------------------------------------------------------------
+   The original FAQ page, modernised but structurally unchanged: one big
+   centred title, uppercase section headings on an animated rule, and stacked
+   accordion rows with a coloured bar down the left that cycles through the
+   brand ramp. Nothing here resembles the other design's icon-card grid.
+   -------------------------------------------------------------------------- */
+
+.faqs {
+  min-height: 100vh;
+  padding: calc(3.5rem + var(--nav-offset)) 1rem 5rem;
+  background: var(--page-gradient);
+  box-sizing: border-box;
+}
+
+.header {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--foreground);
+  text-transform: uppercase;
+}
+
+.titleAccent {
+  background-image: linear-gradient(
+    100deg,
+    var(--brand-indigo) 0%,
+    var(--brand-violet) 45%,
+    var(--brand-magenta) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 1.25rem auto 0;
+  max-width: 42rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+.accordionContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.accordionSection {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  position: relative;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin: 0 0 1.5rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 1px;
+  position: relative;
+}
+
+.sectionIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* The multi-coloured rule under each section heading, panning left to right. */
+.sectionTitle::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--brand-indigo),
+    var(--brand-violet),
+    var(--brand-magenta),
+    var(--brand-pink),
+    var(--brand-indigo)
+  );
+  background-size: 400% 100%;
+  animation: colorShift 6s infinite linear;
+}
+
+@keyframes colorShift {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.faqItem {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.35rem 0.5rem;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+:global(.dark) .faqItem {
+  background-color: #23212177;
+}
+
+.faqItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px color-mix(in srgb, var(--brand-violet) 18%, transparent);
+}
+
+/* The coloured bar down the left, cycling through the brand ramp. */
+.faqItem:nth-child(4n + 1) {
+  border-left: 6px solid var(--brand-pink);
+}
+
+.faqItem:nth-child(4n + 2) {
+  border-left: 6px solid var(--brand-indigo);
+}
+
+.faqItem:nth-child(4n + 3) {
+  border-left: 6px solid var(--brand-magenta);
+}
+
+.faqItem:nth-child(4n) {
+  border-left: 6px solid var(--brand-violet);
+}
+
+.faqQuestion {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: 1.1rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  color: var(--foreground);
+  font-family: inherit;
+}
+
+.faqQuestion:hover {
+  color: var(--primary);
+}
+
+.arrowIcon {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+  color: var(--subtle-foreground);
+}
+
+.rotate {
+  transform: rotate(180deg);
+}
+
+/* Smooth expansion is driven by Framer Motion; this just clips it. */
+.faqAnswerWrapper {
+  overflow: hidden;
+}
+
+.faqAnswer {
+  padding: 0.25rem 0.85rem 1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+.faqAnswer p {
+  margin: 0;
+}
+
+.faqItem.open {
+  background-color: var(--surface-raised);
+}
+
+:global(.dark) .faqItem.open {
+  background-color: #20215e8b;
+}
+
+.faqItem.open .faqQuestion {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+@media (max-width: 600px) {
+  .faqs {
+    padding-top: calc(2.5rem + var(--nav-offset));
+  }
+
+  .sectionTitle {
+    font-size: 1.3rem;
+  }
+
+  .faqQuestion {
+    font-size: 1rem;
+  }
+
+  .faqAnswer {
+    font-size: 0.95rem;
+  }
+}

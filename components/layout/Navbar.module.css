@@ -1,0 +1,346 @@
+/* --------------------------------------------------------------------------
+   The original navbar stylesheet, carried over unchanged: same widths, same
+   heights, same 0.35s shrink-on-scroll, same cubic-bezier hamburger and the
+   same staggered mobile menu. The colour variables it referenced are defined
+   in globals.css and now resolve per theme.
+
+   The only additions are `.hamburger { display: none }` at base (the original
+   only ever set `display: flex` inside the 768px query, so the element was an
+   invisible zero-width flex item on desktop) and the `.logoImage` /
+   `.navActions` rules the logo and theme toggle need.
+   -------------------------------------------------------------------------- */
+
+.navbar {
+  top: 12px;
+  margin: 12px auto 0;
+  width: min(900px, 90%);
+  height: 70px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50px;
+  background: var(--bgColor);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--navBorderColor);
+
+  transition: all 0.35s ease;
+  z-index: 1000;
+}
+
+/* Fixed, not sticky: the bar floats over the page so each page's own
+   background runs underneath it instead of leaving a mismatched strip at the
+   top. Pages reserve room for it with `--nav-offset`. The wrapper itself is
+   click-through so the transparent area beside the pill doesn't swallow
+   clicks meant for the page. */
+.navbarWrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  pointer-events: none;
+}
+
+.navbar {
+  pointer-events: auto;
+}
+
+.navContainer {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.logoMark {
+  height: 30px;
+  width: 30px;
+  transition: all 0.35s ease;
+}
+
+.logoText {
+  font-size: 22px;
+  letter-spacing: 1px;
+  transition: font-size 0.35s ease;
+}
+
+.navbar.scrolled .logoMark {
+  height: 26px;
+  width: 26px;
+}
+
+.navbar.scrolled .logoText {
+  font-size: 19px;
+}
+
+/* Right-hand cluster: links, theme toggle, hamburger. */
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.navLinks {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navLinks a {
+  position: relative;
+  text-decoration: none;
+  color: var(--darkGrayColor);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.navLinks a:hover {
+  color: var(--whiteColor);
+}
+
+.navLinks a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primaryColor);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.navLinks a.active {
+  color: var(--whiteColor);
+}
+
+.navLinks a.active::after {
+  width: 100%;
+}
+
+.hamburger {
+  display: none;
+}
+
+.navbar.scrolled {
+  top: 12px;
+  width: min(760px, 85%);
+  height: 58px;
+  border-radius: 40px;
+  background: var(--transparentColor);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 1280px) {
+  .navbar {
+    width: 75%;
+  }
+
+  .navbar.scrolled {
+    width: 80%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar {
+    width: 90%;
+  }
+
+  .navbar.scrolled {
+    width: 95%;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    z-index: 1001;
+  }
+
+  .navActions {
+    gap: 14px;
+    z-index: 1001;
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+    width: 30px;
+    height: 30px;
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--lightGrayColor);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+    width: 25px;
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+    width: 25px;
+  }
+
+  .navLinks {
+    position: fixed;
+    top: -10px;
+    right: -100%;
+    flex-direction: column;
+    background: var(--overlayColor);
+    backdrop-filter: blur(20px);
+    padding: 150px 40px 40px 40px;
+    width: 120%;
+    height: 120vh;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 1000;
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+  }
+
+  .navLinks.active {
+    right: -10%;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .navLinks li {
+    width: fit-content;
+    margin: 0 auto;
+    text-align: center;
+    transform: translateX(20px);
+    opacity: 0;
+    transition: var(--transition);
+    transition-delay: calc(0.05s * var(--item-index, 0));
+  }
+
+  .navLinks.active li {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .navLinks li:nth-child(1) {
+    --item-index: 1;
+  }
+
+  .navLinks li:nth-child(2) {
+    --item-index: 2;
+  }
+
+  .navLinks li:nth-child(3) {
+    --item-index: 3;
+  }
+
+  .navLinks li:nth-child(4) {
+    --item-index: 4;
+  }
+
+  .navLinks li:nth-child(5) {
+    --item-index: 5;
+  }
+
+  .navLinks li:nth-child(6) {
+    --item-index: 6;
+  }
+
+  .navLinks li:nth-child(7) {
+    --item-index: 7;
+  }
+
+  .navLinks a {
+    font-size: 18px;
+    width: 100%;
+    text-align: center;
+    padding: 11px 0;
+    display: block;
+    color: var(--lightGrayColor);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  .navLinks a::after {
+    bottom: 8px;
+    height: 2px;
+    background: var(--primaryColor);
+  }
+
+  .navLinks a:hover {
+    color: var(--primaryColor);
+    transform: translateX(5px);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    height: 50px;
+  }
+
+  .navContainer {
+    width: 80%;
+  }
+
+  .logoMark {
+    height: 24px;
+    width: 24px;
+  }
+
+  .logoText {
+    font-size: 17px;
+  }
+
+  .navbar.scrolled .logoMark {
+    height: 22px;
+    width: 22px;
+  }
+
+  .navbar.scrolled .logoText {
+    font-size: 16px;
+  }
+
+  .hamburger span {
+    width: 22px;
+    height: 2px;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(4px, 4px);
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+}

@@ -1,0 +1,562 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   Dark mode is driven by a `class` on <html>, set by next-themes.
+   -------------------------------------------------------------------------- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --------------------------------------------------------------------------
+   BRAND RAMP
+   The four accent colours the GSAP card cycles through on the home page. They
+   stay fixed across both themes so the brand reads the same in light and dark —
+   only the surfaces around them flip.
+   -------------------------------------------------------------------------- */
+:root {
+  --brand-indigo: #4361ee;
+  --brand-violet: #7209b7;
+  --brand-magenta: #b5179e;
+  --brand-pink: #f72585;
+
+  --brand-indigo-soft: #7b8dff;
+  --brand-violet-soft: #a855f7;
+  --brand-magenta-soft: #e05fd0;
+  --brand-pink-soft: #ff70a6;
+
+  --radius: 1rem;
+
+  /* The navbar is a fixed overlay, so it takes no layout space. This is the
+     vertical room a page has to reserve to clear it: 12px wrapper padding +
+     12px bar margin + the bar's own height. */
+  --nav-offset: 5.875rem;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --nav-offset: 4.625rem;
+  }
+}
+
+/* ---------------------------------- LIGHT --------------------------------- */
+:root {
+  color-scheme: light;
+
+  --background: #f7f7fc;
+  --background-deep: #ffffff;
+  --foreground: #0a0a1a;
+
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f1f1f9;
+  --surface-glass: rgb(255 255 255 / 0.86);
+
+  --muted: #ececf6;
+  --muted-foreground: #56567a;
+  --subtle-foreground: #686888;
+
+  --border: rgb(10 10 40 / 0.09);
+  --border-strong: rgb(10 10 40 / 0.16);
+
+  --primary: #4b3fe4;
+  --primary-foreground: #ffffff;
+  --accent: #b5179e;
+  --accent-foreground: #ffffff;
+
+  --ring: #6b7cff;
+
+  --glow-opacity: 0.2;
+
+  /* Page canvas. The original site painted a fixed dark gradient here; it now
+     resolves per theme so the ported pages follow the toggle. */
+  --page-gradient: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f2f1fc 50%,
+    #f7f7fc 100%
+  );
+}
+
+/* ---------------------------------- DARK ---------------------------------- */
+.dark {
+  color-scheme: dark;
+
+  --background: #07071a;
+  --background-deep: #04040f;
+  --foreground: #f3f3ff;
+
+  --surface: rgb(255 255 255 / 0.045);
+  --surface-raised: rgb(255 255 255 / 0.07);
+  --surface-sunken: rgb(255 255 255 / 0.025);
+  --surface-glass: rgb(10 10 30 / 0.8);
+
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: #a6a8cf;
+  --subtle-foreground: #8285ad;
+
+  --border: rgb(255 255 255 / 0.1);
+  --border-strong: rgb(255 255 255 / 0.2);
+
+  --primary: #7b8dff;
+  --primary-foreground: #06061a;
+  --accent: #e05fd0;
+  --accent-foreground: #06061a;
+
+  --ring: #7b8dff;
+
+  --glow-opacity: 0.45;
+
+  /* The original dark canvas, unchanged. */
+  --page-gradient: linear-gradient(
+    135deg,
+    #0a0a1a 0%,
+    #1a1a3e 50%,
+    #0d0d2b 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   LEGACY NAVBAR TOKENS
+   Navbar.module.css is the original stylesheet, verbatim. It referenced these
+   names, which were never actually defined in the old project — so they are
+   defined here, wired to the theme tokens above.
+   -------------------------------------------------------------------------- */
+:root {
+  --transition: all 0.3s ease;
+
+  --bgColor: var(--surface-glass);
+  --transparentColor: color-mix(in srgb, var(--background) 62%, transparent);
+  --overlayColor: color-mix(in srgb, var(--background) 92%, transparent);
+
+  --whiteColor: var(--foreground);
+  --lightGrayColor: var(--foreground);
+  --darkGrayColor: var(--muted-foreground);
+  --primaryColor: var(--brand-violet);
+  --navBorderColor: rgb(107 47 196 / 0.55);
+}
+
+.dark {
+  --primaryColor: var(--brand-violet-soft);
+  --navBorderColor: rgb(107 47 196);
+}
+
+/* --------------------------------------------------------------------------
+   Expose the tokens to Tailwind's utility generator.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-background-deep: var(--background-deep);
+  --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-glass: var(--surface-glass);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-ring: var(--ring);
+
+  --color-indigo-brand: var(--brand-indigo);
+  --color-violet-brand: var(--brand-violet);
+  --color-magenta-brand: var(--brand-magenta);
+  --color-pink-brand: var(--brand-pink);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo-black), var(--font-geist-sans), sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.75);
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-marquee-slow: marquee 70s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite alternate;
+  --animate-pulse-glow: pulse-glow 5s ease-in-out infinite;
+  --animate-gradient: gradient-pan 12s ease infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-3%, 6%, 0) scale(0.95);
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes gradient-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand-violet) 55%, transparent);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--foreground) 18%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--brand-violet) 60%, transparent);
+    background-clip: content-box;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHARED UTILITIES
+   -------------------------------------------------------------------------- */
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--brand-indigo-soft) 0%,
+    var(--brand-violet-soft) 35%,
+    var(--brand-magenta-soft) 68%,
+    var(--brand-pink-soft) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The pink stop sits past 100% on purpose: white label text over pure #f72585
+   only reaches ~4.0:1, so the ramp is cut before it fully arrives. */
+@utility bg-brand-gradient {
+  background-image: linear-gradient(
+    120deg,
+    var(--brand-indigo) 0%,
+    var(--brand-violet) 45%,
+    var(--brand-magenta) 80%,
+    var(--brand-pink) 125%
+  );
+}
+
+/* Only the background lives here. Tailwind v4 strips `backdrop-filter` out of
+   an `@utility` body, so the blur has to come from Tailwind's own
+   `backdrop-blur-*` utilities at the call site. */
+@utility glass {
+  background-color: var(--surface-glass);
+}
+
+/* Grain overlay — stops large gradients from banding */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------------------------
+   PROSE — used by the blog article renderer
+   -------------------------------------------------------------------------- */
+.prose-influ {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+
+.prose-influ > * + * {
+  margin-top: 1.35em;
+}
+
+.prose-influ h2 {
+  margin-top: 2.6em;
+  margin-bottom: 0.7em;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  scroll-margin-top: 7rem;
+}
+
+.prose-influ h3 {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  scroll-margin-top: 7rem;
+}
+
+.prose-influ h4 {
+  margin-top: 1.6em;
+  font-size: 1.075rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.prose-influ strong {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+.prose-influ a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: opacity 0.2s ease;
+}
+
+.prose-influ a:hover {
+  opacity: 0.75;
+}
+
+.prose-influ ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.prose-influ ul > li {
+  position: relative;
+  padding-left: 1.65em;
+}
+
+.prose-influ ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.15em;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-image: linear-gradient(
+    135deg,
+    var(--brand-violet),
+    var(--brand-pink)
+  );
+}
+
+.prose-influ ol {
+  list-style: decimal;
+  padding-left: 1.35em;
+}
+
+.prose-influ ol > li::marker {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.prose-influ li + li {
+  margin-top: 0.55em;
+}
+
+.prose-influ blockquote {
+  margin-inline: 0;
+  padding: 1.1em 1.5em;
+  border-left: 3px solid var(--brand-violet);
+  background: var(--surface-sunken);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 1.1rem;
+  color: var(--foreground);
+}
+
+.prose-influ blockquote p {
+  margin: 0;
+}
+
+.prose-influ code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.18em 0.45em;
+  border-radius: 6px;
+  background: var(--muted);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.prose-influ pre {
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-lg);
+  background: var(--background-deep);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.prose-influ pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.prose-influ img {
+  width: 100%;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+}
+
+.prose-influ hr {
+  border: 0;
+  height: 1px;
+  margin: 3em 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border-strong),
+    transparent
+  );
+}
+
+.prose-influ table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.prose-influ th,
+.prose-influ td {
+  padding: 0.75em 1em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.prose-influ thead th {
+  background: var(--surface-sunken);
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

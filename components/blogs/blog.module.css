@@ -1,0 +1,231 @@
+/* --------------------------------------------------------------------------
+   The original blog index card: a full-bleed violet panel with square corners,
+   copy on one side, image on the other, alternating direction down the page.
+   Deliberately unlike the rounded, bordered card the other design uses.
+
+   Colours resolve through theme tokens so the panel works in both themes; the
+   layout, heights and breakpoints are the originals.
+   -------------------------------------------------------------------------- */
+
+.blogContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.blogCard {
+  width: 100%;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: color-mix(in srgb, var(--brand-violet) 14%, var(--surface));
+  padding: 2rem;
+  border-radius: 0;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--brand-indigo) 12%, transparent);
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  position: relative;
+  transition: box-shadow 0.4s ease;
+}
+
+:global(.dark) .blogCard {
+  background-color: rgba(70, 15, 129, 0.548);
+  box-shadow: 0 4px 14px rgba(129, 199, 216, 0.1);
+}
+
+.blogCard:hover {
+  box-shadow: 0 10px 34px color-mix(in srgb, var(--brand-violet) 26%, transparent);
+}
+
+/* Card layouts */
+.normal {
+  flex-direction: row;
+}
+
+.reverse {
+  flex-direction: row-reverse;
+}
+
+/* Text */
+.blogText {
+  flex: 1;
+  max-width: 50%;
+  min-width: 0;
+}
+
+.blogMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--subtle-foreground);
+}
+
+.blogCategory {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    120deg,
+    var(--brand-indigo),
+    var(--brand-violet) 60%,
+    var(--brand-magenta)
+  );
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.blogText h2 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+:global(.dark) .blogText h2 {
+  color: #acb2e0;
+}
+
+.blogText h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Makes the whole panel one click target without nesting interactive tags. */
+.blogText h2 a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.titleLine {
+  width: 100%;
+  height: 2px;
+  background-color: var(--brand-violet);
+  margin-bottom: 1rem;
+}
+
+.blogText p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+
+:global(.dark) .blogText p {
+  color: #aabac2;
+}
+
+/* Button */
+.readMoreBtn {
+  background-color: #6a0dad;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.blogCard:hover .readMoreBtn {
+  background-color: #5500aa;
+}
+
+/* Image */
+.blogImage {
+  flex: 1;
+  max-width: 50%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  position: relative;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.blogCard:hover .image {
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .blogCard {
+    flex-direction: column !important;
+    text-align: center;
+    height: auto;
+  }
+
+  .blogText,
+  .blogImage {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .blogMeta {
+    justify-content: center;
+  }
+
+  .blogImage {
+    height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .blogCard {
+    padding: 1rem;
+  }
+
+  .blogText h2 {
+    font-size: 1.5rem;
+  }
+
+  .blogText p {
+    font-size: 0.95rem;
+  }
+
+  .readMoreBtn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 460px) {
+  .blogCard {
+    padding: 1rem 0.5rem;
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .blogText h2 {
+    font-size: 1.25rem;
+  }
+
+  .blogText p {
+    font-size: 0.85rem;
+  }
+
+  .readMoreBtn {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.8rem;
+  }
+
+  .blogImage {
+    height: 200px;
+  }
+}
